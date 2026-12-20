@@ -155,7 +155,7 @@ Each run writes four reports to `outputs/<PRODUCT_ID>/`:
 
 Protection for a public demo: only one crew runs at a time, the shared key has a daily run cap (`DAILY_RUN_LIMIT`), and visitors can paste their own free key instead.
 
-**Instant demo for interviewers:** after one successful run, copy `outputs/<PRODUCT_ID>/` into `demo_outputs/<PRODUCT_ID>/` and commit it. The dashboard then shows those reports straight away, even if the free quota is used up.
+**Saved demo runs:** `python evaluate.py` copies each product's reports into `demo_outputs/`. The dashboard shows them straight away, even when no API key is set or the free quota is used up.
 
 ## Deploy for free (Streamlit Community Cloud)
 
@@ -168,7 +168,7 @@ Protection for a public demo: only one crew runs at a time, the shared key has a
    DAILY_RUN_LIMIT = 15
    REPO_URL = "https://github.com/<you>/ecommerce-ai-agents"
    ```
-5. Click **Deploy**. You get a public link like `https://<name>.streamlit.app`. Put it on your resume and at the top of this README.
+5. Click **Deploy**. You get a public link like `https://<name>.streamlit.app`.
 
 Free apps go to sleep after a few days without visitors. Opening the link wakes them up in about a minute.
 
@@ -179,16 +179,14 @@ Free apps go to sleep after a few days without visitors. Opening the link wakes 
 - Add a 5th agent: inventory forecaster or customer-support reply writer.
 - Push campaigns straight to Mailchimp / Meta Ads via their APIs.
 
-## Resume bullet (example)
+## Design decisions
 
-> **AI-Agent E-Commerce Automation (Python, CrewAI, Gemini, Streamlit)** – Built and deployed a multi-agent system where 4 specialised AI agents (review analysis, competitor pricing, SEO copywriting, lead-gen marketing) collaborate via shared context and delegation to turn 5,500+ real Flipkart reviews and competitor prices into pricing strategy, SEO pages and marketing campaigns; built an evaluation harness (blind position-swapped LLM judge + automatic hallucination checks) where the crew beat a single-prompt baseline on 16/20 deliverables (0 losses) with 100% vs 68% price accuracy; deployed as a live Streamlit dashboard on a free-tier LLM.
-
-## Interview talking points
-
-- **Why multi-agent instead of one big prompt?** I measured it instead of assuming it: the crew won 16 of 20 deliverables (single prompt 0, 4 ties), and it stated every real price correctly where the single prompt got 68% right. It costs about 11× the tokens. Narrow roles, focused context and passing results between agents are the reasons it can win; the cost is more tokens.
-- **How do you know the output isn't hallucinated?** Every quoted customer phrase is checked against the real reviews, and every price against the data.
-- **How did you avoid judge bias?** The judge is blind to which system wrote what, and each comparison runs twice with the order swapped; a win needs both orders to agree.
-- **Why keep tool logic in plain Python?** Deterministic numbers (averages, price gaps) are computed in code, not guessed by the LLM, and can be unit tested.
-- **Sequential vs hierarchical?** Sequential is predictable and cheaper; hierarchical adapts the plan but uses more tokens.
-- **Cost control:** free-tier Gemini, `max_rpm` throttling, one run at a time and a daily cap on the public demo.
-- **LLM-agnostic:** CrewAI stays the same; switching to Claude, GPT or Llama is one `MODEL` setting.
+| Decision | Why |
+|---|---|
+| **Four specialised agents, not one prompt** | Narrow roles, focused context and results passed between agents. Measured against a single prompt on the same data and model, the crew won 16 of 20 deliverables (0 losses) and stated every real price correctly, where the single prompt was right 68% of the time. The trade-off is about 11× the tokens. |
+| **Numbers computed in Python, not by the LLM** | Averages, rating shares and price gaps come from deterministic, unit-tested tools. The agents interpret them; they don't calculate them. |
+| **Automatic hallucination checks** | Every quoted customer phrase in the review report is searched for in the real reviews, and every stated price is checked against the data. |
+| **Bias-resistant LLM judge** | The judge doesn't know which system wrote which output. Each comparison runs twice with the order swapped, and a win counts only when both orders agree. |
+| **Sequential by default, hierarchical optional** | Sequential is predictable and cheaper. Hierarchical lets a manager agent re-plan the work, at a higher token cost. |
+| **Built for a free tier** | Gemini free tier, `max_rpm` throttling, retries on rate limits, one run at a time and a daily run cap on the public demo. |
+| **Model-agnostic** | The crew is plain CrewAI. Switching to Claude, GPT or a local Llama means changing the `MODEL` setting. |
