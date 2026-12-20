@@ -1,0 +1,11 @@
+[
+  {"product_id": "P1001", "competitor": "ShopKart",  "price": 2299, "in_stock": true,  "rating": 4.1},
+  {"product_id": "P1001", "competitor": "MegaMart",  "price": 2699, "in_stock": true,  "rating": 4.3},
+  {"product_id": "P1001", "competitor": "QuickBuy",  "price": 2399, "in_stock": false, "rating": 3.9},
+  {"product_id": "P1002", "competitor": "ShopKart",  "price": 1999, "in_stock": true,  "rating": 4.0},
+  {"product_id": "P1002", "competitor": "MegaMart",  "price": 1899, "in_stock": true,  "rating": 4.2},
+  {"product_id": "P1002", "competitor": "QuickBuy",  "price": 2099, "in_stock": true,  "rating": 4.4},
+  {"product_id": "P1003", "competitor": "ShopKart",  "price": 1199, "in_stock": true,  "rating": 4.5},
+  {"product_id": "P1003", "competitor": "MegaMart",  "price": 1349, "in_stock": true,  "rating": 4.2},
+  {"product_id": "P1003", "competitor": "QuickBuy",  "price": 1249, "in_stock": true,  "rating": 4.0}
+]

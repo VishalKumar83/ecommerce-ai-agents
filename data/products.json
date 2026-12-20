@@ -1,0 +1,32 @@
+[
+  {
+    "id": "P1001",
+    "name": "AeroFit Wireless Earbuds Pro",
+    "category": "Electronics > Audio",
+    "our_price": 2499,
+    "currency": "INR",
+    "features": ["Active Noise Cancellation", "36-hour battery with case", "IPX5 water resistance", "Bluetooth 5.3", "Low-latency gaming mode"],
+    "target_audience": "College students and young professionals who commute",
+    "current_description": "Wireless earbuds with good sound and long battery."
+  },
+  {
+    "id": "P1002",
+    "name": "UrbanTrail Laptop Backpack 30L",
+    "category": "Bags > Backpacks",
+    "our_price": 1799,
+    "currency": "INR",
+    "features": ["Fits 15.6-inch laptop", "Anti-theft hidden zipper", "USB charging port", "Water-repellent fabric", "Ergonomic padded straps"],
+    "target_audience": "Office-goers, students and weekend travellers",
+    "current_description": "A big backpack for laptops."
+  },
+  {
+    "id": "P1003",
+    "name": "PureBrew Stainless Steel French Press 1L",
+    "category": "Home & Kitchen > Coffee",
+    "our_price": 1299,
+    "currency": "INR",
+    "features": ["Double-wall insulated steel", "4-level filtration", "Dishwasher safe", "1 litre / 8 cups", "Cool-touch handle"],
+    "target_audience": "Coffee lovers who brew at home or in the office",
+    "current_description": "Coffee press made of steel."
+  }
+]

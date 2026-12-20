@@ -1,0 +1,16 @@
+[
+  {"product_id": "P1001", "rating": 5, "text": "Amazing battery life, easily lasts my whole week of commuting. ANC is great on the metro."},
+  {"product_id": "P1001", "rating": 4, "text": "Sound quality is excellent for the price. Case feels a bit cheap though."},
+  {"product_id": "P1001", "rating": 2, "text": "Left earbud disconnects sometimes. Pairing is annoying and slow."},
+  {"product_id": "P1001", "rating": 5, "text": "Gaming mode is a game changer, no lag at all. Love it."},
+  {"product_id": "P1001", "rating": 3, "text": "Good sound but the fit is loose for small ears, falls out while running."},
+  {"product_id": "P1001", "rating": 1, "text": "Stopped charging after 3 weeks. Very disappointed with the quality."},
+  {"product_id": "P1002", "rating": 5, "text": "Perfect for office, the laptop compartment is well padded and the anti-theft zip is smart."},
+  {"product_id": "P1002", "rating": 4, "text": "Very comfortable straps, survived light rain fine. USB port is handy."},
+  {"product_id": "P1002", "rating": 2, "text": "Stitching on the handle came loose in a month. Poor durability."},
+  {"product_id": "P1002", "rating": 5, "text": "Great value, looks premium and fits everything for a weekend trip."},
+  {"product_id": "P1003", "rating": 5, "text": "Coffee stays hot for an hour, no grounds in the cup. Excellent filter."},
+  {"product_id": "P1003", "rating": 4, "text": "Solid build and easy to clean. Wish it came with a measuring scoop."},
+  {"product_id": "P1003", "rating": 3, "text": "Good press but the lid is a little loose and rattles."},
+  {"product_id": "P1003", "rating": 5, "text": "Best gift for a coffee lover. Looks beautiful on the kitchen counter."}
+]

@@ -1,0 +1,54 @@
+review_analysis_task:
+  description: >
+    Use the Customer Review Analyzer tool on product {product_id} (and the Product
+    Catalog Lookup tool for context). Produce a review intelligence report covering:
+    1. Overall sentiment, average rating and rating distribution.
+    2. Top 3 things customers love, each with a short supporting quote.
+    3. Top 3 complaints or risks, each with a quote and how often it appears.
+    4. Customer language: phrases buyers use that should appear in marketing copy.
+    5. Recommended actions for the product team and for marketing.
+  expected_output: >
+    A markdown report with the five numbered sections above, concise and data-backed.
+  agent: review_analyst
+
+price_analysis_task:
+  description: >
+    Use the Competitor Price Tracker tool on product {product_id}. Analyse our price
+    against each competitor, taking stock status and competitor ratings into account.
+    Recommend a final selling price (or keep the current one) and explain why, and
+    suggest one price-based promotion (e.g. bundle, coupon, launch discount).
+  expected_output: >
+    A markdown report with: a competitor comparison table, market position, the
+    recommended price with justification, and one promotion idea.
+  agent: price_analyst
+
+seo_content_task:
+  description: >
+    Using the Product Catalog Lookup tool for product {product_id} plus the review
+    and pricing reports you receive as context, write a complete SEO product page:
+    - SEO title (max 60 characters) and meta description (max 155 characters)
+    - Primary keyword and 5-8 secondary / long-tail keywords
+    - H1 and a 150-200 word product description
+    - 5 benefit-led bullet points
+    - An FAQ section (4 questions) that handles the objections found in the reviews
+    - A URL slug
+  expected_output: >
+    A ready-to-publish markdown product page with every element listed above.
+  agent: seo_copywriter
+
+marketing_campaign_task:
+  description: >
+    Using all previous reports as context, create a lead-generation marketing
+    campaign for product {product_id}. If anything is unclear, ask the relevant
+    specialist (review analyst, pricing analyst or SEO writer). Include:
+    1. Campaign name, objective and big idea
+    2. 2 target audience personas
+    3. Offer and lead magnet (what people give their email/phone for)
+    4. Channel plan: Instagram/Reels, Google Search Ads, Email sequence (3 emails),
+       WhatsApp - with ready-to-use copy for each
+    5. A 2-week launch calendar
+    6. Budget split (assume INR 50,000) and KPIs: leads, cost per lead, conversion rate
+  expected_output: >
+    A complete, actionable markdown campaign plan with all six sections and
+    ready-to-use ad / email copy.
+  agent: marketing_strategist
