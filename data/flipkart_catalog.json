@@ -1,0 +1,49 @@
+{
+  "_about": "Which real Flipkart products we 'sell' and which real products compete with them. Names are matched by prefix against the public ml-hub/flipkart-reviews dataset; prices, ratings and reviews come from that dataset. Target audiences are our own assumptions.",
+  "products": [
+    {
+      "id": "P1001",
+      "match": "boAt Rockerz 510 Super Extra Bass",
+      "category": "Electronics > Headphones",
+      "target_audience": "Students and young professionals who want big bass on a budget",
+      "competitors": ["OnePlus Bullets Wireless Z2 Bluetooth Headset", "Aroma NB119 Titanium"]
+    },
+    {
+      "id": "P1002",
+      "match": "Crompton 75 L Desert Air Cooler",
+      "category": "Home Appliances > Air Coolers",
+      "target_audience": "Families in hot, dry cities cooling a large room without an AC",
+      "competitors": ["MAHARAJA WHITELINE 65 L Desert Air Cooler", "Candes 60 L Room/Personal Air Cooler"]
+    },
+    {
+      "id": "P1003",
+      "match": "Hindware Nevio Plus 60",
+      "category": "Kitchen Appliances > Chimneys",
+      "target_audience": "Homeowners doing Indian-style cooking who want a low-maintenance kitchen",
+      "competitors": [
+        "Eurodomo Hood Indigo PRO",
+        "Glen ISPA 90 BL",
+        "Whirlpool CLASSIC CF 60",
+        "Faber Hood Mercury Pro"
+      ]
+    },
+    {
+      "id": "P1004",
+      "match": "Seagate One Touch with Password Protection for Windows & Mac with 3 years Data Recovery Services - Portable 2 TB",
+      "category": "Computers > External Hard Drives",
+      "target_audience": "Students and professionals backing up photos, projects and work files",
+      "competitors": [
+        "WD 1.5 TB Wired External Hard Disk Drive",
+        "WD Elements 2 TB Wired External Hard Disk Drive",
+        "Seagate Expansion for Windows and Mac"
+      ]
+    },
+    {
+      "id": "P1005",
+      "match": "Pigeon Favourite Electric Kettle",
+      "category": "Kitchen Appliances > Electric Kettles",
+      "target_audience": "Students in hostels and working professionals living alone",
+      "competitors": ["Butterfly Rapid Kettle"]
+    }
+  ]
+}

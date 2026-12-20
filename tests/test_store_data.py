@@ -1,10 +1,13 @@
 """Tests for the tool logic. These run without any LLM or API key."""
+import os
 import sys
 from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[1]
+os.environ["ECOM_DATA_DIR"] = str(ROOT / "data")  # fixed sample data, no download
+sys.path.insert(0, str(ROOT / "src"))
 
 from ecom_crew.tools import store_data  # noqa: E402
 

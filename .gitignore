@@ -5,3 +5,5 @@ outputs/
 *.pyc
 .streamlit/secrets.toml
 .pytest_cache/
+data/raw/
+data/real/

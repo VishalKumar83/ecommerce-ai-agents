@@ -1,0 +1,1192 @@
+{
+  "generated_at": "2026-12-20 22:57",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "judge_model": "gemini/gemini-3.8-flash",
+  "dataset": "flipkart",
+  "products": [
+    {
+      "product_id": "P1001",
+      "product_name": "boAt Rockerz 510 Super Extra Bass Bluetooth Headset (Molten Orange, On the Ear)",
+      "crew": {
+        "meta": {
+          "system": "multi-agent crew",
+          "tokens": {
+            "total": 95104,
+            "prompt": 69688,
+            "completion": 25416,
+            "requests": 28
+          },
+          "product_id": "P1001",
+          "product_name": "boAt Rockerz 510 Super Extra Bass Bluetooth Headset (Molten Orange, On the Ear)",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "process": "sequential",
+          "generated_at": "2026-12-20 22:22",
+          "seconds": 41
+        },
+        "auto": {
+          "quote_grounding": {
+            "quotes": 11,
+            "grounded": 10,
+            "score": 0.91,
+            "invented_examples": [
+              "looks like very expensive"
+            ]
+          },
+          "price_accuracy": {
+            "real_prices": 3,
+            "stated_correctly": 3,
+            "score": 1.0
+          },
+          "seo_format": {
+            "title_found": true,
+            "title_max_60": false,
+            "meta_max_155": true,
+            "faq_4_questions": true,
+            "score": 0.75
+          },
+          "campaign_completeness": {
+            "budget_50k": true,
+            "kpis": true,
+            "instagram": true,
+            "google_ads": true,
+            "email": true,
+            "whatsapp": true,
+            "calendar": true,
+            "score": 1.0
+          },
+          "insight_carryover": {
+            "complaints": [
+              "pain",
+              "better",
+              "music",
+              "speaker",
+              "wont"
+            ],
+            "addressed": [
+              "pain",
+              "music"
+            ],
+            "score": 0.4
+          },
+          "overall": 0.81
+        }
+      },
+      "baseline": {
+        "meta": {
+          "system": "single prompt",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "seconds": 11,
+          "tokens": {
+            "total": 8620,
+            "prompt": 5541,
+            "completion": 3079,
+            "requests": 1
+          }
+        },
+        "auto": {
+          "quote_grounding": {
+            "quotes": 9,
+            "grounded": 8,
+            "score": 0.89,
+            "invented_examples": [
+              "value for the price"
+            ]
+          },
+          "price_accuracy": {
+            "real_prices": 3,
+            "stated_correctly": 3,
+            "score": 1.0
+          },
+          "seo_format": {
+            "title_found": true,
+            "title_max_60": true,
+            "meta_max_155": true,
+            "faq_4_questions": true,
+            "score": 1.0
+          },
+          "campaign_completeness": {
+            "budget_50k": true,
+            "kpis": true,
+            "instagram": true,
+            "google_ads": true,
+            "email": true,
+            "whatsapp": true,
+            "calendar": true,
+            "score": 1.0
+          },
+          "insight_carryover": {
+            "complaints": [
+              "pain",
+              "better",
+              "music",
+              "speaker",
+              "wont"
+            ],
+            "addressed": [
+              "music",
+              "speaker"
+            ],
+            "score": 0.4
+          },
+          "overall": 0.86
+        }
+      },
+      "judge": {
+        "review": {
+          "scores": {
+            "crew": {
+              "grounding": 8.5,
+              "specificity": 8.5,
+              "completeness": 8.5,
+              "coherence": 8.5
+            },
+            "baseline": {
+              "grounding": 8.5,
+              "specificity": 7.0,
+              "completeness": 8.0,
+              "coherence": 8.0
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "System B identifies more representative structural product complaints (portability/folding and button feel alongside comfort) and pairs them with more actionable, detailed product and marketing recommendations.",
+            "Output A delivers deeper, more commercially actionable synthesis of review data and customer language than Output B's basic tallying."
+          ]
+        },
+        "pricing": {
+          "scores": {
+            "crew": {
+              "grounding": 8.5,
+              "specificity": 8.5,
+              "completeness": 8.5,
+              "coherence": 8.5
+            },
+            "baseline": {
+              "grounding": 8.0,
+              "specificity": 7.0,
+              "completeness": 7.0,
+              "coherence": 7.5
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "System B provides sharper commercial context by analyzing the neckband vs. on-ear form factor divergence and outlines an actionable discount promo code directly carried into subsequent deliverables.",
+            "Output A provides a thorough, strategic defense of price elasticity anchored directly in sentiment data and competitor form-factor differences."
+          ]
+        },
+        "seo": {
+          "scores": {
+            "crew": {
+              "grounding": 8.0,
+              "specificity": 8.5,
+              "completeness": 8.5,
+              "coherence": 8.5
+            },
+            "baseline": {
+              "grounding": 8.0,
+              "specificity": 7.5,
+              "completeness": 8.0,
+              "coherence": 8.0
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "System B's FAQs directly operationalize the review report's findings by proactively addressing ear fatigue, non-foldability, and button durability.",
+            "Output A crafts higher-converting e-commerce copy with an FAQ section that directly addresses user pain points discovered in the review intelligence."
+          ]
+        },
+        "campaign": {
+          "scores": {
+            "crew": {
+              "grounding": 8.5,
+              "specificity": 8.5,
+              "completeness": 8.5,
+              "coherence": 9.0
+            },
+            "baseline": {
+              "grounding": 6.5,
+              "specificity": 6.5,
+              "completeness": 7.5,
+              "coherence": 5.5
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "System B maintains flawless coherence with its pricing deliverable using the BASS100 coupon and consistent KPI math, whereas System A contradicts itself on lead targets (5,000 in objective vs. 2,500 in KPIs) and describes the base price of ₹1,199 as a discounted launch price.",
+            "Output A is tightly aligned with earlier pricing and review deliverables, whereas Output B mistakenly treats the base price of ₹1,199 as a discount and has conflicting KPI math."
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "P1002",
+      "product_name": "Crompton 75 L Desert Air Cooler (White, Teal, ACGC-DAC751)",
+      "crew": {
+        "meta": {
+          "system": "multi-agent crew",
+          "tokens": {
+            "total": 95564,
+            "prompt": 70812,
+            "completion": 24752,
+            "requests": 28
+          },
+          "product_id": "P1002",
+          "product_name": "Crompton 75 L Desert Air Cooler (White, Teal, ACGC-DAC751)",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "process": "sequential",
+          "generated_at": "2026-12-20 22:23",
+          "seconds": 37
+        },
+        "auto": {
+          "quote_grounding": {
+            "quotes": 12,
+            "grounded": 11,
+            "score": 0.92,
+            "invented_examples": [
+              "air throw is very good low noise and best cooling on medium speed motor of fan is partially covered with plastic to protect water fall on it original crompton motor very durable"
+            ]
+          },
+          "price_accuracy": {
+            "real_prices": 3,
+            "stated_correctly": 3,
+            "score": 1.0
+          },
+          "seo_format": {
+            "title_found": true,
+            "title_max_60": true,
+            "meta_max_155": true,
+            "faq_4_questions": true,
+            "score": 1.0
+          },
+          "campaign_completeness": {
+            "budget_50k": true,
+            "kpis": true,
+            "instagram": true,
+            "google_ads": true,
+            "email": true,
+            "whatsapp": true,
+            "calendar": true,
+            "score": 1.0
+          },
+          "insight_carryover": {
+            "complaints": [
+              "working",
+              "pump",
+              "worst",
+              "motor",
+              "properly"
+            ],
+            "addressed": [
+              "working",
+              "pump",
+              "motor"
+            ],
+            "score": 0.6
+          },
+          "overall": 0.9
+        }
+      },
+      "baseline": {
+        "meta": {
+          "system": "single prompt",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "seconds": 14,
+          "tokens": {
+            "total": 9087,
+            "prompt": 5620,
+            "completion": 3467,
+            "requests": 1
+          }
+        },
+        "auto": {
+          "quote_grounding": {
+            "quotes": 9,
+            "grounded": 8,
+            "score": 0.89,
+            "invented_examples": [
+              "feels like december in april"
+            ]
+          },
+          "price_accuracy": {
+            "real_prices": 3,
+            "stated_correctly": 1,
+            "score": 0.33
+          },
+          "seo_format": {
+            "title_found": true,
+            "title_max_60": true,
+            "meta_max_155": true,
+            "faq_4_questions": true,
+            "score": 1.0
+          },
+          "campaign_completeness": {
+            "budget_50k": true,
+            "kpis": true,
+            "instagram": true,
+            "google_ads": true,
+            "email": true,
+            "whatsapp": true,
+            "calendar": true,
+            "score": 1.0
+          },
+          "insight_carryover": {
+            "complaints": [
+              "working",
+              "pump",
+              "worst",
+              "motor",
+              "properly"
+            ],
+            "addressed": [
+              "pump",
+              "motor"
+            ],
+            "score": 0.4
+          },
+          "overall": 0.72
+        }
+      },
+      "judge": {
+        "review": {
+          "scores": {
+            "crew": {
+              "grounding": 7.5,
+              "specificity": 8.0,
+              "completeness": 8.5,
+              "coherence": 8.0
+            },
+            "baseline": {
+              "grounding": 8.5,
+              "specificity": 7.5,
+              "completeness": 8.0,
+              "coherence": 8.0
+            }
+          },
+          "winner": "tie",
+          "votes": [
+            "baseline",
+            "crew"
+          ],
+          "reasons": [
+            "Output A uses strictly verified facts and verbatim quotes without hallucinating exact complaint frequency percentages like Output B did.",
+            "Output A provides more actionable and detailed product/marketing recommendations based on real customer feedback, despite slight estimation of complaint frequencies."
+          ]
+        },
+        "pricing": {
+          "scores": {
+            "crew": {
+              "grounding": 9.0,
+              "specificity": 8.5,
+              "completeness": 8.5,
+              "coherence": 8.5
+            },
+            "baseline": {
+              "grounding": 8.5,
+              "specificity": 7.0,
+              "completeness": 7.5,
+              "coherence": 7.5
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "Output B provides a more rigorous competitor analysis, a well-reasoned price adjustment to ₹9,499, and a bundled promotion directly tied to customer pain points.",
+            "Output A delivers a more comprehensive competitor analysis table, a strategic price adjustment tied to competitor margins, and a bundle idea that addresses specific customer complaints."
+          ]
+        },
+        "seo": {
+          "scores": {
+            "crew": {
+              "grounding": 8.5,
+              "specificity": 8.5,
+              "completeness": 8.5,
+              "coherence": 8.5
+            },
+            "baseline": {
+              "grounding": 8.0,
+              "specificity": 7.5,
+              "completeness": 7.5,
+              "coherence": 7.5
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "Output B integrates customer voice into the copy more naturally and directly tackles real buyer complaints in the FAQ section.",
+            "Output A features richer, better-converting product copy and directly handles top customer pain points (like vertical louvers and pump maintenance) in the FAQ."
+          ]
+        },
+        "campaign": {
+          "scores": {
+            "crew": {
+              "grounding": 8.5,
+              "specificity": 8.5,
+              "completeness": 9.0,
+              "coherence": 9.0
+            },
+            "baseline": {
+              "grounding": 7.0,
+              "specificity": 6.5,
+              "completeness": 7.5,
+              "coherence": 5.5
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "Output B perfectly carries over the pricing and bundling recommendations from earlier deliverables, whereas Output A has conflicting lead volume targets.",
+            "Output A maintains strict mathematical coherence with realistic budget KPIs, whereas Output B contains internal contradictions (5,000 vs. 2,500 leads) and amateurishly leaks the internal SKU 'Product P1002' into customer-facing email copy."
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "P1003",
+      "product_name": "Hindware Nevio Plus 60 Auto Clean Wall Mounted Chimney (Black 1400 CMH)",
+      "crew": {
+        "meta": {
+          "system": "multi-agent crew",
+          "tokens": {
+            "total": 94344,
+            "prompt": 70152,
+            "completion": 24192,
+            "requests": 28
+          },
+          "product_id": "P1003",
+          "product_name": "Hindware Nevio Plus 60 Auto Clean Wall Mounted Chimney (Black 1400 CMH)",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "process": "sequential",
+          "generated_at": "2026-12-20 22:24",
+          "seconds": 34
+        },
+        "auto": {
+          "quote_grounding": {
+            "quotes": 10,
+            "grounded": 9,
+            "score": 0.9,
+            "invented_examples": [
+              "adapted to Indian-style cooking"
+            ]
+          },
+          "price_accuracy": {
+            "real_prices": 5,
+            "stated_correctly": 5,
+            "score": 1.0
+          },
+          "seo_format": {
+            "title_found": true,
+            "title_max_60": true,
+            "meta_max_155": false,
+            "faq_4_questions": false,
+            "score": 0.5
+          },
+          "campaign_completeness": {
+            "budget_50k": true,
+            "kpis": true,
+            "instagram": true,
+            "google_ads": true,
+            "email": true,
+            "whatsapp": true,
+            "calendar": true,
+            "score": 1.0
+          },
+          "insight_carryover": {
+            "complaints": [
+              "worst",
+              "support",
+              "customer",
+              "poor",
+              "suction"
+            ],
+            "addressed": [
+              "customer",
+              "suction"
+            ],
+            "score": 0.4
+          },
+          "overall": 0.76
+        }
+      },
+      "baseline": {
+        "meta": {
+          "system": "single prompt",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "seconds": 16,
+          "tokens": {
+            "total": 8630,
+            "prompt": 4903,
+            "completion": 3727,
+            "requests": 1
+          }
+        },
+        "auto": {
+          "quote_grounding": {
+            "quotes": 11,
+            "grounded": 11,
+            "score": 1.0,
+            "invented_examples": []
+          },
+          "price_accuracy": {
+            "real_prices": 5,
+            "stated_correctly": 4,
+            "score": 0.8
+          },
+          "seo_format": {
+            "title_found": true,
+            "title_max_60": true,
+            "meta_max_155": true,
+            "faq_4_questions": true,
+            "score": 1.0
+          },
+          "campaign_completeness": {
+            "budget_50k": true,
+            "kpis": true,
+            "instagram": true,
+            "google_ads": true,
+            "email": true,
+            "whatsapp": true,
+            "calendar": true,
+            "score": 1.0
+          },
+          "insight_carryover": {
+            "complaints": [
+              "worst",
+              "support",
+              "customer",
+              "poor",
+              "suction"
+            ],
+            "addressed": [
+              "support",
+              "customer",
+              "suction"
+            ],
+            "score": 0.6
+          },
+          "overall": 0.88
+        }
+      },
+      "judge": {
+        "review": {
+          "scores": {
+            "crew": {
+              "grounding": 8.5,
+              "specificity": 8.0,
+              "completeness": 8.0,
+              "coherence": 8.0
+            },
+            "baseline": {
+              "grounding": 7.0,
+              "specificity": 7.0,
+              "completeness": 7.0,
+              "coherence": 7.5
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "Output B provides richer, verbatim review quotes and delivers more actionable, structured recommendations for both product and marketing teams.",
+            "Output A uses verbatim customer quotes and real data throughout, whereas Output B invents marketing phrases not present in the customer text (e.g., 'worth every penny') and truncates quotes."
+          ]
+        },
+        "pricing": {
+          "scores": {
+            "crew": {
+              "grounding": 6.0,
+              "specificity": 8.0,
+              "completeness": 8.0,
+              "coherence": 8.0
+            },
+            "baseline": {
+              "grounding": 8.0,
+              "specificity": 6.5,
+              "completeness": 7.0,
+              "coherence": 7.0
+            }
+          },
+          "winner": "tie",
+          "votes": [
+            "baseline",
+            "crew"
+          ],
+          "reasons": [
+            "Output A adheres strictly to the source data, whereas Output B hallucinates a review count of 619 instead of the actual 621.",
+            "Output A delivers a much deeper competitive analysis and justifiable price repositioning against Glen and Eurodomo, despite a minor discrepancy in review count (619 vs 621)."
+          ]
+        },
+        "seo": {
+          "scores": {
+            "crew": {
+              "grounding": 8.0,
+              "specificity": 8.0,
+              "completeness": 8.0,
+              "coherence": 8.0
+            },
+            "baseline": {
+              "grounding": 7.0,
+              "specificity": 6.5,
+              "completeness": 7.0,
+              "coherence": 7.0
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "Output B writes noticeably stronger commercial e-commerce copy and benefits tailored to Indian kitchen use cases.",
+            "Output A crafts clean, commercially sound e-commerce copy, whereas Output B includes an internal product SKU in consumer-facing titles/URLs and writes defensively negative FAQ prompts."
+          ]
+        },
+        "campaign": {
+          "scores": {
+            "crew": {
+              "grounding": 7.5,
+              "specificity": 8.0,
+              "completeness": 8.0,
+              "coherence": 8.5
+            },
+            "baseline": {
+              "grounding": 6.0,
+              "specificity": 7.0,
+              "completeness": 7.0,
+              "coherence": 7.0
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "Output B presents far more realistic lead generation KPIs for a high-ticket appliance and delivers comprehensive multi-channel execution copy.",
+            "Output A seamlessly carries forward the strategic ₹11,999 price and installation bundle with realistic lead economics, while Output B projects an absurdly unrealistic ₹40 CPL for a high-ticket kitchen appliance."
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "P1004",
+      "product_name": "Seagate One Touch with Password Protection for Windows & Mac with 3 years Data Recovery Services - Portable 2 TB External Hard Disk Drive (HDD) (Light Blue)",
+      "crew": {
+        "meta": {
+          "system": "multi-agent crew",
+          "tokens": {
+            "total": 89864,
+            "prompt": 66312,
+            "completion": 23552,
+            "requests": 32
+          },
+          "product_id": "P1004",
+          "product_name": "Seagate One Touch with Password Protection for Windows & Mac with 3 years Data Recovery Services - Portable 2 TB External Hard Disk Drive (HDD) (Light Blue)",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "process": "sequential",
+          "generated_at": "2026-12-20 22:25",
+          "seconds": 101
+        },
+        "auto": {
+          "quote_grounding": {
+            "quotes": 9,
+            "grounded": 9,
+            "score": 1.0,
+            "invented_examples": []
+          },
+          "price_accuracy": {
+            "real_prices": 4,
+            "stated_correctly": 4,
+            "score": 1.0
+          },
+          "seo_format": {
+            "title_found": true,
+            "title_max_60": true,
+            "meta_max_155": true,
+            "faq_4_questions": true,
+            "score": 1.0
+          },
+          "campaign_completeness": {
+            "budget_50k": true,
+            "kpis": true,
+            "instagram": true,
+            "google_ads": true,
+            "email": true,
+            "whatsapp": true,
+            "calendar": true,
+            "score": 1.0
+          },
+          "insight_carryover": {
+            "complaints": [
+              "working",
+              "slow",
+              "properly",
+              "poor",
+              "experience"
+            ],
+            "addressed": [
+              "working",
+              "slow",
+              "experience"
+            ],
+            "score": 0.6
+          },
+          "overall": 0.92
+        }
+      },
+      "baseline": {
+        "meta": {
+          "system": "single prompt",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "seconds": 11,
+          "tokens": {
+            "total": 8323,
+            "prompt": 4808,
+            "completion": 3515,
+            "requests": 1
+          }
+        },
+        "auto": {
+          "quote_grounding": {
+            "quotes": 8,
+            "grounded": 8,
+            "score": 1.0,
+            "invented_examples": []
+          },
+          "price_accuracy": {
+            "real_prices": 4,
+            "stated_correctly": 1,
+            "score": 0.25
+          },
+          "seo_format": {
+            "title_found": true,
+            "title_max_60": true,
+            "meta_max_155": true,
+            "faq_4_questions": true,
+            "score": 1.0
+          },
+          "campaign_completeness": {
+            "budget_50k": true,
+            "kpis": true,
+            "instagram": true,
+            "google_ads": true,
+            "email": true,
+            "whatsapp": true,
+            "calendar": true,
+            "score": 1.0
+          },
+          "insight_carryover": {
+            "complaints": [
+              "working",
+              "slow",
+              "properly",
+              "poor",
+              "experience"
+            ],
+            "addressed": [
+              "experience"
+            ],
+            "score": 0.2
+          },
+          "overall": 0.69
+        }
+      },
+      "judge": {
+        "review": {
+          "scores": {
+            "crew": {
+              "grounding": 7.0,
+              "specificity": 8.0,
+              "completeness": 8.0,
+              "coherence": 8.0
+            },
+            "baseline": {
+              "grounding": 7.0,
+              "specificity": 7.0,
+              "completeness": 7.5,
+              "coherence": 7.5
+            }
+          },
+          "winner": "tie",
+          "votes": [
+            "baseline",
+            "crew"
+          ],
+          "reasons": [
+            "System A avoids fabricating exact complaint percentage frequencies that were not present in the source data, whereas System B invents specific percentages for each complaint category.",
+            "Output A delivers more actionable, detailed recommendations for product and marketing while accurately citing real customer quotes and metrics."
+          ]
+        },
+        "pricing": {
+          "scores": {
+            "crew": {
+              "grounding": 8.5,
+              "specificity": 8.5,
+              "completeness": 8.0,
+              "coherence": 9.0
+            },
+            "baseline": {
+              "grounding": 8.0,
+              "specificity": 6.5,
+              "completeness": 7.0,
+              "coherence": 7.0
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "System B delivers a much sharper commercial analysis by recognizing that the competitor average is artificially dragged down by 1 TB and 1.5 TB drives, and ties the EVA bundle directly to specific review pain points.",
+            "Output A astutely highlights that competitor drives vary by capacity, correctly analyzing direct 2 TB competition and proposing a margin-protecting bundle that resolves review complaints."
+          ]
+        },
+        "seo": {
+          "scores": {
+            "crew": {
+              "grounding": 8.0,
+              "specificity": 7.5,
+              "completeness": 8.0,
+              "coherence": 8.0
+            },
+            "baseline": {
+              "grounding": 8.0,
+              "specificity": 7.5,
+              "completeness": 7.5,
+              "coherence": 7.5
+            }
+          },
+          "winner": "tie",
+          "votes": [
+            "baseline",
+            "crew"
+          ],
+          "reasons": [
+            "System A directly addresses the specific 1.81 TB usable capacity confusion from customer reviews in its FAQ, tackling a high-friction customer objection head-on.",
+            "Output A features richer on-page copy and strategically uses the FAQ section to counter known customer objections regarding drop fragility and transfer throttling."
+          ]
+        },
+        "campaign": {
+          "scores": {
+            "crew": {
+              "grounding": 7.5,
+              "specificity": 8.0,
+              "completeness": 8.0,
+              "coherence": 9.0
+            },
+            "baseline": {
+              "grounding": 7.0,
+              "specificity": 6.0,
+              "completeness": 7.5,
+              "coherence": 6.0
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "System B exhibits superior cross-deliverable coherence by carrying the exact EVA case promotion from its pricing strategy directly into every copy asset and lifecycle email.",
+            "Output A creates polished, deployable copy aligned with the pricing strategy, whereas Output B egregiously exposes internal SKU codes (P1004) across customer-facing emails and CTAs."
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "P1005",
+      "product_name": "Pigeon Favourite Electric Kettle (1.5 L, Silver, Black)",
+      "crew": {
+        "meta": {
+          "system": "multi-agent crew",
+          "tokens": {
+            "total": 88680,
+            "prompt": 63544,
+            "completion": 25136,
+            "requests": 28
+          },
+          "product_id": "P1005",
+          "product_name": "Pigeon Favourite Electric Kettle (1.5 L, Silver, Black)",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "process": "sequential",
+          "generated_at": "2026-12-20 22:27",
+          "seconds": 26
+        },
+        "auto": {
+          "quote_grounding": {
+            "quotes": 14,
+            "grounded": 13,
+            "score": 0.93,
+            "invented_examples": [
+              "The ultimate value-for-money kettle for hostellers and students"
+            ]
+          },
+          "price_accuracy": {
+            "real_prices": 2,
+            "stated_correctly": 2,
+            "score": 1.0
+          },
+          "seo_format": {
+            "title_found": true,
+            "title_max_60": true,
+            "meta_max_155": true,
+            "faq_4_questions": true,
+            "score": 1.0
+          },
+          "campaign_completeness": {
+            "budget_50k": true,
+            "kpis": true,
+            "instagram": true,
+            "google_ads": true,
+            "email": true,
+            "whatsapp": true,
+            "calendar": true,
+            "score": 1.0
+          },
+          "insight_carryover": {
+            "complaints": [
+              "worst",
+              "poor",
+              "waste",
+              "within",
+              "stopped"
+            ],
+            "addressed": [
+              "poor",
+              "within"
+            ],
+            "score": 0.4
+          },
+          "overall": 0.87
+        }
+      },
+      "baseline": {
+        "meta": {
+          "system": "single prompt",
+          "model": "gemini/gemini-3.5-flash-lite",
+          "seconds": 10,
+          "tokens": {
+            "total": 7709,
+            "prompt": 4583,
+            "completion": 3126,
+            "requests": 1
+          }
+        },
+        "auto": {
+          "quote_grounding": {
+            "quotes": 8,
+            "grounded": 7,
+            "score": 0.88,
+            "invented_examples": [
+              "Boils in under 2 minutes!"
+            ]
+          },
+          "price_accuracy": {
+            "real_prices": 2,
+            "stated_correctly": 2,
+            "score": 1.0
+          },
+          "seo_format": {
+            "title_found": true,
+            "title_max_60": true,
+            "meta_max_155": true,
+            "faq_4_questions": true,
+            "score": 1.0
+          },
+          "campaign_completeness": {
+            "budget_50k": true,
+            "kpis": true,
+            "instagram": true,
+            "google_ads": true,
+            "email": true,
+            "whatsapp": true,
+            "calendar": true,
+            "score": 1.0
+          },
+          "insight_carryover": {
+            "complaints": [
+              "worst",
+              "poor",
+              "waste",
+              "within",
+              "stopped"
+            ],
+            "addressed": [
+              "within"
+            ],
+            "score": 0.2
+          },
+          "overall": 0.82
+        }
+      },
+      "judge": {
+        "review": {
+          "scores": {
+            "crew": {
+              "grounding": 9.5,
+              "specificity": 9.0,
+              "completeness": 9.0,
+              "coherence": 9.0
+            },
+            "baseline": {
+              "grounding": 7.0,
+              "specificity": 8.0,
+              "completeness": 8.0,
+              "coherence": 8.0
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "Output B relies on exact customer verbatims without inventing specific statistical percentages, and provides far more actionable product and marketing recommendations.",
+            "System A extracts exact quotes and real data flawlessly, whereas System B invents ungrounded complaint frequency percentages (6%, 10%, 14%)."
+          ]
+        },
+        "pricing": {
+          "scores": {
+            "crew": {
+              "grounding": 9.5,
+              "specificity": 9.0,
+              "completeness": 9.0,
+              "coherence": 9.0
+            },
+            "baseline": {
+              "grounding": 9.0,
+              "specificity": 7.0,
+              "completeness": 7.5,
+              "coherence": 8.0
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "Output B delivers a sophisticated margin-capture strategy with realistic price testing (₹749) and a commercially viable bundle idea directly addressing cord complaints.",
+            "System A presents a thorough, commercially sound strategic justification for repricing to ₹749 and crafts a promotion directly addressing the short-cord customer pain point."
+          ]
+        },
+        "seo": {
+          "scores": {
+            "crew": {
+              "grounding": 9.0,
+              "specificity": 9.0,
+              "completeness": 9.0,
+              "coherence": 9.5
+            },
+            "baseline": {
+              "grounding": 8.5,
+              "specificity": 8.0,
+              "completeness": 8.0,
+              "coherence": 8.0
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "Output B aligns perfectly with its updated ₹749 pricing and directly leverages the FAQ section to proactively address the top review complaints (outer heat, cord length, thermostat care).",
+            "System A maintains exact pricing coherence with its prior report and proactively addresses verified customer friction points (body heat, cord length, water-only usage) in the FAQ."
+          ]
+        },
+        "campaign": {
+          "scores": {
+            "crew": {
+              "grounding": 9.0,
+              "specificity": 9.0,
+              "completeness": 9.0,
+              "coherence": 9.5
+            },
+            "baseline": {
+              "grounding": 8.0,
+              "specificity": 7.0,
+              "completeness": 8.0,
+              "coherence": 7.5
+            }
+          },
+          "winner": "crew",
+          "votes": [
+            "crew",
+            "crew"
+          ],
+          "reasons": [
+            "Output B creates complete strategic synergy across all deliverables by turning the short-cord feedback into a high-converting ₹799 bundle offer with realistic unit economics.",
+            "System A seamlessly integrates the pricing recommendation and extension-cord bundle fix, while System B promotes a 20-recipe cooking lead magnet that contradicts review warnings against cooking inside the kettle."
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "deliverables_judged": 20,
+    "win_rate": {
+      "crew": 0.8,
+      "baseline": 0.0,
+      "tie": 0.2
+    },
+    "wins": {
+      "crew": 16,
+      "baseline": 0,
+      "tie": 4
+    },
+    "judge_scores": {
+      "crew": {
+        "grounding": 8.25,
+        "specificity": 8.38,
+        "completeness": 8.43,
+        "coherence": 8.6
+      },
+      "baseline": {
+        "grounding": 7.67,
+        "specificity": 7.03,
+        "completeness": 7.5,
+        "coherence": 7.28
+      }
+    },
+    "judge_overall": {
+      "crew": 8.41,
+      "baseline": 7.37
+    },
+    "auto_overall": {
+      "crew": 0.85,
+      "baseline": 0.79
+    },
+    "avg_tokens": {
+      "crew": 92711,
+      "baseline": 8474
+    }
+  }
+}

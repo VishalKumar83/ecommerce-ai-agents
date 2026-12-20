@@ -1,0 +1,15 @@
+{
+  "system": "multi-agent crew",
+  "tokens": {
+    "total": 89864,
+    "prompt": 66312,
+    "completion": 23552,
+    "requests": 32
+  },
+  "product_id": "P1004",
+  "product_name": "Seagate One Touch with Password Protection for Windows & Mac with 3 years Data Recovery Services - Portable 2 TB External Hard Disk Drive (HDD) (Light Blue)",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "process": "sequential",
+  "generated_at": "2026-12-20 22:25",
+  "seconds": 101
+}

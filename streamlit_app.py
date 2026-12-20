@@ -26,6 +26,7 @@ for _stream in (sys.stdout, sys.stderr):
 from ecom_crew.tools import store_data  # noqa: E402
 
 OUTPUT_ROOT = ROOT / "outputs"       # reports from runs in this app (not committed)
+EVAL_FILE = ROOT / "eval" / "results.json"
 DEMO_ROOT = ROOT / "demo_outputs"    # sample reports committed to the repo for instant demos
 
 MODELS = {
@@ -64,12 +65,19 @@ def load_products() -> list[dict]:
 
 @st.cache_data
 def load_review_stats(product_id: str) -> dict:
-    return store_data.analyze_reviews(product_id)
+    return store_data.analyze_reviews(product_id, include_all=True)
 
 
 @st.cache_data
 def load_price_stats(product_id: str) -> dict:
     return store_data.compare_prices(product_id)
+
+
+@st.cache_data
+def load_eval(mtime: float) -> dict:  # mtime in the key: reload when the file changes
+    import json
+
+    return json.loads(EVAL_FILE.read_text(encoding="utf-8"))
 
 
 @st.cache_resource
@@ -83,6 +91,11 @@ def shared_runs_left(limit: int) -> int:
     if guard["day"] != date.today():
         guard["day"], guard["runs"] = date.today(), 0
     return max(limit - guard["runs"], 0)
+
+
+def short_name(name: str, words: int = 3) -> str:
+    """'WD Elements 2 TB Wired External...' -> 'WD Elements 2'."""
+    return " ".join(name.split()[:words])
 
 
 def money(value: float) -> str:
@@ -147,7 +160,7 @@ st.caption(
 
 view = st.segmented_control(
     "View",
-    ["Product insights", "AI agent team", "How it works"],
+    ["Product insights", "AI agent team", "Evaluation", "How it works"],
     default="Product insights",
     required=True,
     key="view",
@@ -158,6 +171,12 @@ view = st.segmented_control(
 if view == "Product insights":
     st.subheader(product["name"], anchor=False)
     st.caption(f"{product['category']} · {product['target_audience']}")
+    if store_data.dataset_name() == "flipkart":
+        st.caption(
+            ":material/database: Real data: prices, ratings and "
+            f"{reviews['review_count']:,} customer reviews from a public Flipkart dataset. "
+            "Competitors are real rival products from the same dataset."
+        )
 
     gap = prices["gap_vs_average_pct"]
     with st.grid(4, gap="small", min_column_width=180):
@@ -205,7 +224,7 @@ if view == "Product insights":
         st.markdown("**Price vs competitors**")
         st.caption(f"Market position: {prices['market_position']}")
         rows = [("Our store", prices["our_price"], "In stock", True)] + [
-            (c["competitor"], c["price"], "In stock" if c["in_stock"] else "Out of stock", False)
+            (short_name(c["competitor"]), c["price"], "In stock" if c["in_stock"] else "Out of stock", False)
             for c in prices["competitors"]
         ]
         # Two series on one stack: our bar and competitor bars get different colors.
@@ -249,7 +268,10 @@ if view == "Product insights":
 
     with right, st.container(border=True):
         st.markdown("**Rating distribution**")
-        st.caption(f"Top keywords: {', '.join(reviews['top_keywords'][:6])}")
+        st.caption(
+            f"Praise: {', '.join(reviews['praise_keywords'][:5])} · "
+            f"Complaints: {', '.join(reviews['complaint_keywords'][:5]) or 'none'}"
+        )
         dist = pd.DataFrame(
             {"stars": [f"{s} star" for s in reviews["rating_distribution"]],
              "reviews": list(reviews["rating_distribution"].values())}
@@ -350,7 +372,7 @@ elif view == "AI agent team":
 
     from ecom_crew.runner import load_reports
 
-    saved = load_reports(run_dir) or load_reports(DEMO_ROOT / product_id)
+    saved = load_reports(run_dir, product_id) or load_reports(DEMO_ROOT / product_id, product_id)
     if saved is None:
         st.info(
             "No reports for this product yet. Click **Run agents** to generate them.",
@@ -359,12 +381,20 @@ elif view == "AI agent team":
         )
     else:
         reports, meta = saved
-        source = "Example run" if not (run_dir / REPORTS[0][1]).exists() else "Latest run"
+        source = "Latest run" if load_reports(run_dir, product_id) else "Example run"
         if meta:
             st.caption(
                 f"{source} · {meta.get('generated_at', '')} · {meta.get('model', '')} · "
                 f"{meta.get('process', '')}"
             )
+            tokens = meta.get("tokens", {})
+            if tokens.get("total"):
+                with st.container(horizontal=True):
+                    st.metric("Run time", f"{meta.get('seconds', 0)} s", border=True)
+                    st.metric("LLM requests", tokens.get("requests", 0), border=True)
+                    st.metric("Tokens used", f"{tokens['total']:,}", border=True,
+                              help=f"{tokens.get('prompt', 0):,} input + {tokens.get('completion', 0):,} output tokens")
+                    st.metric("Cost", "₹0", border=True, help="Gemini free tier")
         choice = st.segmented_control(
             "Report",
             [r[0] for r in REPORTS],
@@ -384,6 +414,131 @@ elif view == "AI agent team":
             mime="text/markdown",
             icon=":material/download:",
         )
+
+# ---------------------------------------------------------------- evaluation
+elif view == "Evaluation":
+    st.subheader("Does the agent team beat a single prompt?", anchor=False)
+    st.caption(
+        "Both systems get the same data and the same model. A blind LLM judge scores each "
+        "deliverable twice with the order swapped, and automatic checks verify facts without any LLM."
+    )
+    if not EVAL_FILE.exists():
+        st.info("Run `python evaluate.py` to create the evaluation results.",
+                title="No evaluation yet", icon=":material/info:")
+    else:
+        from ecom_crew import evaluation as ev
+
+        res = load_eval(EVAL_FILE.stat().st_mtime)
+        summ = res["summary"]
+        st.caption(
+            f"{res['generated_at']} · model {res['model']} · judge {res['judge_model']} · "
+            f"{len(res['products'])} products × 4 deliverables · data: {res['dataset']}"
+        )
+        with st.grid(4, gap="small", min_column_width=180):
+            st.metric("Judge wins: agent team", f"{summ['wins']['crew']} / {summ['deliverables_judged']}",
+                      f"single prompt {summ['wins']['baseline']} · ties {summ['wins']['tie']}",
+                      delta_color="off", delta_arrow="off", border=True, height="stretch",
+                      help="A win counts only when the judge picks the same output in both orderings.")
+            st.metric("Judge score (1–10)", summ["judge_overall"]["crew"],
+                      f"single prompt {summ['judge_overall']['baseline']}",
+                      delta_color="off", delta_arrow="off", border=True, height="stretch")
+            st.metric("Automatic checks (0–1)", summ["auto_overall"]["crew"],
+                      f"single prompt {summ['auto_overall']['baseline']}",
+                      delta_color="off", delta_arrow="off", border=True, height="stretch",
+                      help="Quote grounding, price accuracy, SEO limits, campaign completeness, complaints addressed.")
+            st.metric("Tokens per product", f"{summ['avg_tokens']['crew']:,}",
+                      f"single prompt {summ['avg_tokens']['baseline']:,}",
+                      delta_color="off", delta_arrow="off", border=True, height="stretch",
+                      help="The quality gain costs more tokens; on the free tier that costs ₹0.")
+
+        left, right = st.columns(2)
+        with left, st.container(border=True):
+            st.markdown("**Judge scores by criterion**")
+            crit = pd.DataFrame({
+                "criterion": list(ev.CRITERIA),
+                "Agent team": [summ["judge_scores"]["crew"][c] for c in ev.CRITERIA],
+                "Single prompt": [summ["judge_scores"]["baseline"][c] for c in ev.CRITERIA],
+            })
+            st.echarts_chart(
+                {
+                    "legend": {"bottom": 0},
+                    "tooltip": {"trigger": "axis"},
+                    "grid": {"bottom": 50},
+                    "dataset": {"source": crit},
+                    "xAxis": {"type": "category"},
+                    "yAxis": {"type": "value", "min": 0, "max": 10},
+                    "series": [{"type": "bar", "name": "Agent team"}, {"type": "bar", "name": "Single prompt"}],
+                },
+                height=300,
+                alt="Average judge score per criterion for the agent team and the single prompt",
+            )
+        with right, st.container(border=True):
+            st.markdown("**Automatic checks (no LLM)**")
+            labels = {
+                "quote_grounding": "Customer quotes are real",
+                "price_accuracy": "Real prices stated",
+                "seo_format": "SEO format limits met",
+                "campaign_completeness": "Campaign complete",
+                "insight_carryover": "Real complaints addressed",
+            }
+
+            def avg_check(system: str, check: str):
+                vals = [p[system]["auto"][check]["score"] for p in res["products"]
+                        if p[system]["auto"][check].get("score") is not None]
+                return round(sum(vals) / len(vals), 2) if vals else None
+
+            checks = pd.DataFrame({
+                "Check": list(labels.values()),
+                "Agent team": [avg_check("crew", k) for k in labels],
+                "Single prompt": [avg_check("baseline", k) for k in labels],
+            })
+            st.dataframe(
+                checks, hide_index=True,
+                column_config={
+                    "Agent team": st.column_config.ProgressColumn(min_value=0, max_value=1, format="percent"),
+                    "Single prompt": st.column_config.ProgressColumn(min_value=0, max_value=1, format="percent"),
+                },
+                alt="Share of automatic checks passed by each system",
+            )
+            st.caption("Quote grounding is a hallucination check: every quoted customer phrase "
+                       "is searched for in the real reviews.")
+
+        with st.container(border=True):
+            st.markdown("**Winner per product and deliverable**")
+            rows = []
+            for p in res["products"]:
+                for key, title, _ in ev.DELIVERABLES:
+                    j = p["judge"][key]
+                    rows.append({"Product": short_name(p["product_name"], 4), "Deliverable": title,
+                                 "Winner": {"crew": "Agent team", "baseline": "Single prompt"}.get(j["winner"], "Tie"),
+                                 "Judge's reason": j["reasons"][0]})
+            st.dataframe(pd.DataFrame(rows), hide_index=True,
+                         alt="Which system the judge preferred for each product and deliverable")
+
+        with st.container(border=True):
+            st.markdown("**Compare the outputs yourself**")
+            with st.container(horizontal=True, vertical_alignment="bottom"):
+                cmp_pid = st.selectbox("Product", [p["product_id"] for p in res["products"]],
+                                       format_func=lambda pid: names.get(pid, pid), key="cmp_product")
+                cmp_key = st.segmented_control("Deliverable", [d[0] for d in ev.DELIVERABLES], default="campaign",
+                                               required=True, key="cmp_deliverable",
+                                               format_func=lambda k: next(t for kk, t, _ in ev.DELIVERABLES if kk == k))
+            crew_text = ev.load_outputs(OUTPUT_ROOT / cmp_pid) if (OUTPUT_ROOT / cmp_pid).exists() else ev.load_outputs(DEMO_ROOT / cmp_pid)
+            base_dir = OUTPUT_ROOT / cmp_pid / "baseline"
+            base_dir = base_dir if base_dir.exists() else DEMO_ROOT / cmp_pid / "baseline"
+            base_text = ev.load_outputs(base_dir)
+            c1, c2 = st.columns(2)
+            with c1:
+                st.markdown("###### Agent team")
+                with st.container(border=True, height=500):
+                    st.markdown(crew_text[cmp_key] or "_Not available_")
+            with c2:
+                st.markdown("###### Single prompt")
+                with st.container(border=True, height=500):
+                    st.markdown(base_text[cmp_key] or "_Not available_")
+
+        st.caption("Limitations: a small sample, and the judge is from the same model family as the "
+                   "writers. Results vary between runs; see eval/RESULTS.md for the full method.")
 
 # ---------------------------------------------------------------- about
 else:

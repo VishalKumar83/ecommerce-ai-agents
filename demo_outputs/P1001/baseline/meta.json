@@ -1,0 +1,11 @@
+{
+  "system": "single prompt",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "seconds": 11,
+  "tokens": {
+    "total": 8620,
+    "prompt": 5541,
+    "completion": 3079,
+    "requests": 1
+  }
+}

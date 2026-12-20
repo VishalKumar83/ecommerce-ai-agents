@@ -1,0 +1,15 @@
+{
+  "system": "multi-agent crew",
+  "tokens": {
+    "total": 94344,
+    "prompt": 70152,
+    "completion": 24192,
+    "requests": 28
+  },
+  "product_id": "P1003",
+  "product_name": "Hindware Nevio Plus 60 Auto Clean Wall Mounted Chimney (Black 1400 CMH)",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "process": "sequential",
+  "generated_at": "2026-12-20 22:24",
+  "seconds": 34
+}

@@ -1,0 +1,15 @@
+{
+  "system": "multi-agent crew",
+  "tokens": {
+    "total": 88680,
+    "prompt": 63544,
+    "completion": 25136,
+    "requests": 28
+  },
+  "product_id": "P1005",
+  "product_name": "Pigeon Favourite Electric Kettle (1.5 L, Silver, Black)",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "process": "sequential",
+  "generated_at": "2026-12-20 22:27",
+  "seconds": 26
+}

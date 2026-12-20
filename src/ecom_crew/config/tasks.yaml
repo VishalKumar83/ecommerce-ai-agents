@@ -1,7 +1,10 @@
 review_analysis_task:
   description: >
     Use the Customer Review Analyzer tool on product {product_id} (and the Product
-    Catalog Lookup tool for context). Produce a review intelligence report covering:
+    Catalog Lookup tool for context). The statistics cover every review; the review
+    texts are a balanced sample. Quote customers word for word from that sample
+    (copy the exact words, no paraphrasing) and take every number from the tool.
+    Produce a review intelligence report covering:
     1. Overall sentiment, average rating and rating distribution.
     2. Top 3 things customers love, each with a short supporting quote.
     3. Top 3 complaints or risks, each with a quote and how often it appears.
@@ -14,7 +17,8 @@ review_analysis_task:
 price_analysis_task:
   description: >
     Use the Competitor Price Tracker tool on product {product_id}. Analyse our price
-    against each competitor, taking stock status and competitor ratings into account.
+    against each competitor, taking ratings and review counts into account. Use the
+    exact prices from the tool.
     Recommend a final selling price (or keep the current one) and explain why, and
     suggest one price-based promotion (e.g. bundle, coupon, launch discount).
   expected_output: >

@@ -1,0 +1,15 @@
+{
+  "system": "multi-agent crew",
+  "tokens": {
+    "total": 95104,
+    "prompt": 69688,
+    "completion": 25416,
+    "requests": 28
+  },
+  "product_id": "P1001",
+  "product_name": "boAt Rockerz 510 Super Extra Bass Bluetooth Headset (Molten Orange, On the Ear)",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "process": "sequential",
+  "generated_at": "2026-12-20 22:22",
+  "seconds": 41
+}
