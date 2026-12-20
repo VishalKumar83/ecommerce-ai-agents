@@ -7,7 +7,7 @@ A multi-agent system built with **[CrewAI](https://www.crewai.com/)** where four
 - **Measured:** compared against a single-prompt baseline, using a blind LLM judge and automatic hallucination checks.
 - **Live dashboard:** built with Streamlit and deployable for free.
 
-**🔗 Live demo:** _add your Streamlit Cloud link here after deploying_
+**🔗 Live demo: [ecommerce-ai-agents.streamlit.app](https://ecommerce-ai-agents.streamlit.app)**. Browse the real data, read the agents' reports and the evaluation, or paste a free Gemini key in the sidebar to run the agents live.
 
 ### 📊 Results (5 real products × 4 deliverables, Gemini free tier)
 
